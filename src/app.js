@@ -18,18 +18,6 @@ function moveFiles() {
   const absoluteSource = path.resolve(source);
   const absoluteDestination = path.resolve(destination);
 
-  if (absoluteSource === absoluteDestination) {
-    return;
-  }
-
-  // if (!fs.statSync(absoluteSource).isFile()) {
-  //   // eslint-disable-next-line no-console
-  //   console.error('Source path is not a file.');
-  //   process.exitCode = 1;
-
-  //   return;
-  // }
-
   if (!fs.existsSync(absoluteSource)) {
     // eslint-disable-next-line no-console
     console.error('Source file does not exist.');
@@ -43,6 +31,10 @@ function moveFiles() {
     console.error('Source path is not a file.');
     process.exitCode = 1;
 
+    return;
+  }
+
+  if (absoluteSource === absoluteDestination) {
     return;
   }
 
